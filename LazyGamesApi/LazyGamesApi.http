@@ -1,0 +1,6 @@
+@LazyGamesApi_HostAddress = http://localhost:5133
+
+GET {{LazyGamesApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

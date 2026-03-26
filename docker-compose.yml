@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./LazyGamesApi
+      dockerfile: Dockerfile.dev
+    container_name: lazygames_api
+    volumes:
+      - .:/app
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=lazygames;Username=postgres;Password=postgres
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    container_name: lazygames_postgres
+    environment:
+      POSTGRES_DB: lazygames
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
